@@ -1,0 +1,19 @@
+{
+    "manifest_version": 3,
+    "name": "ARCA RCEL - Asistente Factura C",
+    "version": "1.0",
+    "description": "Autocompleta los pasos 1 a 3 de Factura C en ARCA y frena en el Paso 4 para confirmación manual.",
+    "permissions": ["storage", "activeTab"],
+    "host_permissions": ["https://fe.afip.gob.ar/rcel/*"],
+    "action": {
+      "default_popup": "popup.html",
+      "default_title": "Asistente Factura C"
+    },
+    "content_scripts": [
+      {
+        "matches": ["https://fe.afip.gob.ar/rcel/jsp/*"],
+        "js": ["content.js"],
+        "run_at": "document_idle"
+      }
+    ]
+  }

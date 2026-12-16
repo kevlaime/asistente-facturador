@@ -3,36 +3,52 @@
 <head>
   <meta charset="UTF-8">
   <style>
-    body { font-family: system-ui, sans-serif; width: 320px; padding: 14px; margin: 0; background: #f8fafc; color: #0f172a; }
+    body { font-family: system-ui, sans-serif; width: 330px; padding: 14px; margin: 0; background: #f8fafc; color: #0f172a; }
     h3 { margin: 0 0 8px; font-size: 15px; color: #0369a1; }
-    p { font-size: 12px; color: #475569; margin: 0 0 8px; }
-    textarea { width: 100%; height: 90px; box-sizing: border-box; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; font-family: monospace; font-size: 13px; }
-    label { display: flex; align-items: center; gap: 6px; font-size: 12px; margin: 8px 0; cursor: pointer; }
+    label.field-label { display: block; font-size: 11px; font-weight: 600; color: #475569; margin: 8px 0 4px; text-transform: uppercase; }
+    .concepto-row { display: flex; gap: 4px; }
+    select, input[type="text"] { flex: 1; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 12px; background: white; }
+    textarea { width: 100%; height: 85px; box-sizing: border-box; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; font-family: monospace; font-size: 13px; }
+    label.check { display: flex; align-items: center; gap: 6px; font-size: 12px; margin: 8px 0; cursor: pointer; }
     .row { display: flex; gap: 6px; margin-top: 8px; }
-    button { flex: 1; padding: 8px; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 12px; }
-    .btn-primary { background: #0284c7; color: white; }
+    button { padding: 7px 10px; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 12px; }
+    .btn-primary { flex: 1; background: #0284c7; color: white; }
     .btn-primary:hover { background: #0369a1; }
     .btn-secondary { background: #e2e8f0; color: #334155; }
+    .btn-icon { background: #e0f2fe; color: #0369a1; font-weight: bold; }
     .status { margin-top: 10px; padding: 8px; background: #e0f2fe; border-radius: 6px; font-size: 12px; }
-    .list { margin-top: 8px; max-height: 130px; overflow-y: auto; font-size: 12px; }
+    .list { margin-top: 8px; max-height: 120px; overflow-y: auto; font-size: 12px; }
     .item { display: flex; justify-content: space-between; padding: 4px 6px; border-bottom: 1px solid #e2e8f0; }
     .item.active { background: #fef08a; font-weight: bold; }
     .item.done { text-decoration: line-through; color: #94a3b8; }
+    #nuevoConceptoBox { display: none; margin-top: 6px; gap: 4px; }
   </style>
 </head>
 <body>
   <h3>Asistente Factura C (ARCA)</h3>
-  <p>Pegá los montos desde Google Sheets (uno por línea):</p>
-  <textarea id="montosInput" placeholder="340000&#10;340000&#10;125500.50"></textarea>
 
-  <label>
+  <label class="field-label">Concepto (Producto/Servicio)</label>
+  <div class="concepto-row">
+    <select id="conceptoSelect"></select>
+    <button id="toggleNuevoBtn" class="btn-icon" title="Agregar nuevo concepto">+</button>
+    <button id="borrarConceptoBtn" class="btn-secondary" title="Eliminar concepto seleccionado">✕</button>
+  </div>
+  <div id="nuevoConceptoBox">
+    <input type="text" id="nuevoConceptoInput" placeholder="Ej: Honorarios técnicos">
+    <button id="guardarConceptoBtn" class="btn-primary" style="flex:0;">Guardar</button>
+  </div>
+
+  <label class="field-label">Montos desde Sheets (uno por línea)</label>
+  <textarea id="montosInput" placeholder="$340,000.00&#10;$340,000.00&#10;$125,500.50"></textarea>
+
+  <label class="check">
     <input type="checkbox" id="modoPrueba">
     Modo simulación (bonificar 100% = $0,00)
   </label>
 
   <div class="row">
     <button id="cargarBtn" class="btn-primary">Cargar cola</button>
-    <button id="siguienteBtn" class="btn-secondary">Saltar a siguiente</button>
+    <button id="siguienteBtn" class="btn-secondary">Saltar</button>
     <button id="limpiarBtn" class="btn-secondary">Limpiar</button>
   </div>
 

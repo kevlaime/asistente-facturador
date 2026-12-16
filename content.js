@@ -23,6 +23,35 @@
     return false;
   }
 
+  function formatearFechaAR(date) {
+    const dd = String(date.getDate()).padStart(2, '0');
+    const mm = String(date.getMonth() + 1).padStart(2, '0');
+    const yyyy = date.getFullYear();
+    return `${dd}/${mm}/${yyyy}`;
+  }
+
+  function obtenerRangoMesActual() {
+    const hoy = new Date();
+    const anio = hoy.getFullYear();
+    const mes = hoy.getMonth(); // 0 = Enero ... 11 = Diciembre
+
+    const primerDia = new Date(anio, mes, 1);
+    const ultimoDia = new Date(anio, mes + 1, 0); // Día 0 del mes siguiente = último día exacto (28, 29, 30 o 31)
+
+    return {
+      desde: formatearFechaAR(primerDia),
+      hasta: formatearFechaAR(ultimoDia)
+    };
+  }
+
+  function setearInputFecha(id, valor) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.value = valor;
+    el.dispatchEvent(new Event('change', { bubbles: true }));
+    el.dispatchEvent(new Event('blur', { bubbles: true }));
+  }
+
   function mostrarBanner(texto, color = '#0284c7') {
     let banner = document.getElementById('arca-helper-banner');
     if (!banner) {
@@ -59,11 +88,20 @@
       }, 600);
     }
 
-    // PASO 1: Datos de Emisión
+    // PASO 1: Datos de Emisión (Servicios + Período 1º al último día del mes)
     if (url.includes('genComDatosEmisor.do')) {
       const selConcepto = document.getElementById('idconcepto');
       seleccionarOpcion(selConcepto, '2', 'Servicios');
-      mostrarBanner(`<b>Paso 1/4 — Factura #${idx + 1}/${cola.length} ($${montoActual})</b><br>Concepto "Servicios" seleccionado. Apretá <b>Continuar &gt;</b>.`);
+
+      // Esperamos 250ms a que ARCA muestre los inputs de período al elegir "Servicios"
+      setTimeout(() => {
+        const { desde, hasta } = obtenerRangoMesActual();
+        setearInputFecha('fsd', desde);             // Período Facturado Desde (01/MM/AAAA)
+        setearInputFecha('fsh', hasta);             // Período Facturado Hasta (último día)
+        setearInputFecha('vencimientopago', hasta); // Vto. para el Pago (último día)
+
+        mostrarBanner(`<b>Paso 1/4 — Factura #${idx + 1}/${cola.length} ($${montoActual})</b><br>Servicios (${desde} al ${hasta}, Vto: ${hasta}). Apretá <b>Continuar &gt;</b>.`);
+      }, 250);
     }
 
     // PASO 2: Datos del Receptor
